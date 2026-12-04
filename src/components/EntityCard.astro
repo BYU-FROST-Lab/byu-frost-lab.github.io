@@ -131,7 +131,7 @@ function getBadgeToneClass(tone?: BadgeTone) {
 
     {
       links && links.length ? (
-        <div class="mt-auto pt-3 flex items-center space-x-3 flex-wrap">
+        <div class="card-links mt-auto pt-3 flex items-center gap-2.5 flex-wrap">
           {links.map((link) => {
             const url = link.url || '';
             const label = (link.label || '').toLowerCase();
@@ -154,3 +154,11 @@ function getBadgeToneClass(tone?: BadgeTone) {
     }
   </div>
 </article>
+
+<style>
+  /* Keep icons on one row: hide trailing ones that don't fit. n icons need 1.875n - 0.625rem (w-5 + gap-2.5). */
+  .card-links { container-type: inline-size; }
+  @container (width < 5rem) { .card-links > a:nth-child(n + 3) { display: none; } }
+  @container (width < 6.875rem) { .card-links > a:nth-child(n + 4) { display: none; } }
+  @container (width < 8.75rem) { .card-links > a:nth-child(n + 5) { display: none; } }
+</style>

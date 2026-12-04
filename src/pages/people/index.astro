@@ -55,8 +55,10 @@ function membersByGroup(group) {
   return people.filter((p) => (p.group || 'graduate') === group);
 }
 
-function sortLinks(links: Array<{ label?: string }> = []) {
-  return [...links].sort((a, b) => (a.label || '').localeCompare(b.label || ''));
+// Thesis/dissertation first, email last (narrow cards drop trailing icons), the rest alphabetical.
+function sortLinks(links: Array<{ label?: string; url?: string }> = []) {
+  const rank = ({ label = '', url = '' }) => (/thesis|dissertation/i.test(label) ? 0 : url.startsWith('mailto:') ? 2 : 1);
+  return [...links].sort((a, b) => rank(a) - rank(b) || (a.label || '').localeCompare(b.label || ''));
 }
 
 // Fisher-Yates shuffle (non-destructive)
