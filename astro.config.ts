@@ -28,6 +28,49 @@ export default defineConfig({
     format: 'directory',
   },
 
+  // Old URLs that crawlers, search engines and other sites still request.
+  // GitHub Pages can't send 301s, so Astro builds a page at each one that forwards to the new URL.
+  redirects: {
+    // Previous website: people
+    '/lab-members': '/people/',
+    '/directory': '/people/',
+    '/directory/[slug]': '/people/[slug]',
+    '/directory/joshua-mangelson': '/people/josh-mangelson/',
+    '/directory/kalliyan-lay': '/people/kalliyan-velasco/',
+    '/directory/kiley-atkinson': '/people/kiley-lewis/',
+    '/directory/maddie-hayes': '/people/madelinde-hayes/',
+    '/directory/sarahi-ortega': '/people/sarahí-ortega/',
+    // Previous website: research
+    '/active-data-collection': '/research/Active-Data-Collection/',
+    '/automatic-device-verification': '/research/Automatic-Fault-Diagnosis-Repair/',
+    '/cross-modality': '/research/Cross-Modality/',
+    '/hls': '/research/Efficient-Hardware-Implementations-or-Robotics-Algorithms-via-HLS/',
+    '/holoocean-underwater-simulator': 'https://byu-holoocean.github.io/holoocean-docs',
+    '/long-term-coastal-semantic-localization': '/research/Long-Term-Coastal-Semantic-Localization/',
+    '/navy-engineering-education-consortium-neec': '/research/Navy-Engineering-Education-Consortium-NEEC/',
+    '/reef-mapping': '/research/Reef-Mapping-Characterization/',
+    '/research/multi-agent-communication': '/research/Multi-Agent-Communication-Constrained-Underwater-Mapping/',
+    '/research/underwater-inspection': '/research/Autonomous-Civil-Infrastructure-Inspection/',
+    '/Research/underwater-inspection': '/research/Autonomous-Civil-Infrastructure-Inspection/',
+    '/research/wheelchair-navigation': '/research/Autonomous-Wheelchair-Navigation/',
+    '/Research/wheelchair-navigation': '/research/Autonomous-Wheelchair-Navigation/',
+    // Previous website: robots and facilities
+    '/facilities-robots': '/robots/',
+    '/drew-uuv': '/robots/Coug-UV/',
+    '/hovering-auv': '/robots/Hovering-AUV/',
+    '/ivers': '/robots/Iver3-AUVs/',
+    '/samoan-reef-boat': '/robots/Heron-ASV/',
+    '/wam-v-8': '/robots/WAM-V-8/',
+    '/wheelchair': '/robots/autonomous-wheelchair/',
+    '/facility': '/facilities/',
+    '/tank': '/facilities/',
+    // Robot pages renamed in #116
+    '/robots/Heron ASV': '/robots/Heron-ASV/',
+    '/robots/Hovering AUV': '/robots/Hovering-AUV/',
+    '/robots/Iver3 AUVs': '/robots/Iver3-AUVs/',
+    '/robots/WAM-V 8': '/robots/WAM-V-8/',
+  },
+
   // Astro 7 defaults to 'jsx', which drops the whitespace between inline elements on separate lines.
   compressHTML: true,
 

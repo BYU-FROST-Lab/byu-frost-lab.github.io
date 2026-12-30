@@ -15,10 +15,11 @@ const googleAnalyticsScript = googleAnalyticsId
   : '';
 const notFoundTrackingScript = `
   (() => {
-    const gtag = (...args) => {
+    // Push the arguments object itself: gtag.js silently ignores a plain array.
+    function gtag() {
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push(args);
-    };
+      window.dataLayer.push(arguments);
+    }
 
     const track404Page = () => {
       if (!document.querySelector('[data-page-type="404"]') || window.__awTracked404Page === window.location.href) {
